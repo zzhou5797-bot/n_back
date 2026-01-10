@@ -44,31 +44,3 @@ pub fn clear_screen() {
     print!("\x1b[2J\x1b[H"); 
     io::stdout().flush().unwrap();
 }
-
-// src/utils.rs
-
-// ... 保持原有代码 ...
-
-/// 进入全屏模式 (开启备用屏幕)
-pub fn enter_full_screen() {
-    print!("\x1b[?1049h");
-    io::stdout().flush().unwrap();
-}
-
-/// 退出全屏模式 (返回主屏幕)
-pub fn exit_full_screen() {
-    print!("\x1b[?1049l");
-    io::stdout().flush().unwrap();
-}
-
-/// 隐藏光标 (增强沉浸感)
-pub fn hide_cursor() {
-    print!("\x1b[?25l");
-    io::stdout().flush().unwrap();
-}
-
-/// 显示光标
-pub fn show_cursor() {
-    print!("\x1b[?25h");
-    io::stdout().flush().unwrap();
-}

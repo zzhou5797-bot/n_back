@@ -1,7 +1,7 @@
 // src/modes/dual.rs
-use crate::utils::{SimpleRng, get_input, clear_screen, wait_for_enter};
+use crate::utils::{SimpleRng, get_input, wait_for_enter};
 use std::io::{self, Write};
-use crate::ui::TerminalUI;
+use crate::ui::{TerminalUI, Color};
 
 #[derive(Clone, PartialEq, Debug)]
 struct DualStimulus {
@@ -27,7 +27,8 @@ impl DualGame {
             round, 
             total, 
             s.position, 
-            s.letter
+            s.letter,
+            Color::White
         );
     }
 
