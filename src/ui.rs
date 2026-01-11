@@ -124,63 +124,9 @@ impl TerminalUI {
         io::stdout().flush().unwrap();
     }
 
-    /// Renders 3 grids side-by-side or stacked for 3D Spatial
-    pub fn draw_3d_game(n_level: usize, round: usize, total: usize, x: usize, y: usize, z: usize, letter: char, color: Color) {
-        clear_screen();
-        for _ in 0..2 { println!(); }
-        let indent = "    "; // Smaller indent to fit 3 grids
-
-        Self::draw_header("          ", "PHASE 4: 3D SPATIAL", n_level, round, total);
-
-        let bg_code = color.to_ansi_bg();
-        let labels = ["FRONT (Z=0)", "CENTER (Z=1)", "BACK (Z=2)"];
-
-        // We draw 3 grids horizontally
-        // Top labels
-        print!("{}", indent);
-        for label in &labels {
-             print!("     {:<15}     ", label);
-        }
-        println!("\n");
-
-        for row in 0..3 {
-            for line in 0..3 {
-                print!("{}", indent);
-
-                // For each slice (z = 0, 1, 2)
-                for slice in 0..3 {
-                    for col in 0..3 {
-                        // Check if this is the target cell
-                        let is_target = slice == z && row == y && col == x;
-
-                        if is_target {
-                            if line == 1 {
-                                print!("\x1b[1;30;{}m {} \x1b[0m", bg_code, letter);
-                            } else {
-                                print!("\x1b[{}m   \x1b[0m", bg_code);
-                            }
-                        } else {
-                            if line == 1 {
-                                print!("\x1b[90m · \x1b[0m");
-                            } else {
-                                print!("   ");
-                            }
-                        }
-                        print!(" "); // Gap between cells
-                    }
-                    print!("       "); // Gap between grids
-                }
-                println!();
-            }
-            println!(); // Gap between rows
-        }
-
-        println!("          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        println!("          匹配: [\x1b[1;32m p \x1b[0m]位置(3D)  [\x1b[1;32m l \x1b[0m]字母  [\x1b[1;35m c \x1b[0m]颜色",);
-        println!("          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        print!("          指令输入 >> ");
-        io::stdout().flush().unwrap();
-    }
+    // Legacy 3D drawing removed as it's replaced by src/render_3d.rs logic in the game loop
+    // But we might want to keep a fallback or just remove it to clean up.
+    // I will remove it to avoid confusion since the mode now handles its own drawing.
 
     pub fn draw_summary(n_level: usize, score: usize, max: usize) -> bool {
         let acc = (score as f64 / max as f64) * 100.0;

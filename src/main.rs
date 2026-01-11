@@ -1,7 +1,7 @@
-// src/main.rs
 mod utils;
 mod ui;
 mod modes;
+mod render_3d;
 
 use crate::ui::TerminalUI;
 use crate::utils::get_input;
