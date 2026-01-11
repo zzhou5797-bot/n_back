@@ -6,6 +6,9 @@ mod modes;
 use crate::ui::TerminalUI;
 use crate::utils::get_input;
 use crate::modes::dual::DualGame;
+use crate::modes::triple::TripleGame;
+use crate::modes::quad::QuadGame;
+use crate::modes::spatial_3d::Spatial3DGame;
 
 fn main() {
     // 1. 程序启动：开启全屏备用屏幕，隐藏光标
@@ -21,10 +24,10 @@ fn main() {
         println!("          \x1b[1;36m┃     BRAIN OVERCLOCK PROTOCOL       ┃\x1b[0m");
         println!("          \x1b[1;36m┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\x1b[0m");
         println!("\n");
-        println!("          1. Phase 1: 基础 2× (Dual N-Back)");
-        println!("          2. Phase 2: 进阶 3× (Triple) [锁定]");
-        println!("          3. Phase 3: 超频 4× (Quad)   [锁定]");
-        println!("          4. Phase 6: 量子模式 (Quantum) [锁定]");
+        println!("          1. \x1b[36mPhase 1\x1b[0m: 基础 2× (Dual N-Back)");
+        println!("          2. \x1b[35mPhase 2\x1b[0m: 进阶 3× (Triple)");
+        println!("          3. \x1b[34mPhase 3\x1b[0m: 超频 4× (Quad)");
+        println!("          4. \x1b[32mPhase 4\x1b[0m: 三维 3× (3D Spatial)");
         println!("\n");
         println!("          q. 退出程序 (Exit)");
         println!("\n          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
@@ -37,9 +40,20 @@ fn main() {
                 let mut game = DualGame::new(2);
                 game.run();
             },
-            "2" | "3" | "4" => {
-                println!("\n          \x1b[33m[!] 该模块尚未加载。请先完成 Phase 1 10-Back。 \x1b[0m");
-                crate::utils::wait_for_enter();
+            "2" => {
+                // 进入 Phase 2
+                let mut game = TripleGame::new(2);
+                game.run();
+            },
+            "3" => {
+                // 进入 Phase 3
+                let mut game = QuadGame::new(2);
+                game.run();
+            },
+            "4" => {
+                // 进入 Phase 4
+                let mut game = Spatial3DGame::new(2);
+                game.run();
             },
             "q" => {
                 break;
