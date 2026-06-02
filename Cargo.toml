@@ -1,6 +1,12 @@
 [package]
 name = "n_back"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+eframe = "0.29"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
